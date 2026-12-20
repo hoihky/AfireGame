@@ -36,6 +36,9 @@ function(afire_add_physics_tests)
             tests/physics/SimulationContractTest.cpp
             tests/physics/PhysicsWorld3DTier2Test.cpp
             tests/forge/ForgeLangTest.cpp
+            tests/agent/AgentLlmProviderTest.cpp
+            tests/agent/AgentBakePipelineTest.cpp
+            tests/agent/AfireAgentJobTest.cpp
             tests/animation/AnimationJointMaskTest.cpp
             tests/animation/CombatGraphRunnerTest.cpp
             tests/animation/CardinalDirectionMixerTest.cpp

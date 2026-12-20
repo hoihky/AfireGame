@@ -4,6 +4,8 @@ Plan for evolving **AfireForge** (ForgeLang → glTF) from a shippable v1.1 loop
 
 **Related:** [`docs/forge/forge-lang.md`](forge/forge-lang.md), [`docs/forge/ai-system-prompt.md`](forge/ai-system-prompt.md), [`programming-guide/1-overview-architecture/15-afireforge.md`](programming-guide/1-overview-architecture/15-afireforge.md), demo **#33** `ForgeShowcase3DDemo`, [`OPEN_WORLD_ACTION_ROADMAP.md`](OPEN_WORLD_ACTION_ROADMAP.md) E5b.
 
+**AI-native program (Agent + Studio + providers):** [`AFIRE_AGENT_ARCHITECTURE.md`](AFIRE_AGENT_ARCHITECTURE.md) · [`AFIRE_AI_NATIVE_PLAN.md`](AFIRE_AI_NATIVE_PLAN.md) · progress [`AFIRE_AI_NATIVE_PROGRESS.md`](AFIRE_AI_NATIVE_PROGRESS.md). Local llama.cpp (`localhost:9931`) is the default LLM; mesh bake via Forge is Phase B.
+
 ---
 
 ## 1. Done (v1.1)
@@ -31,7 +33,7 @@ Plan for evolving **AfireForge** (ForgeLang → glTF) from a shippable v1.1 loop
 | F-N2 | **Editor Forge panel** | P1 | Script in → live glb out → spawn (`afire/editor/`) |
 | F-N3 | **Clip library** | P1 | Reusable Idle / Walk / Wave templates beyond inline `clip(...)` |
 | F-N4 | **Multi-material `.glb`** | P1 | Multiple primitives / coats (writer is single-material today) |
-| F-N5 | **Local LLM provider** | P2 | Runtime behind `AFIRE_ENABLE_FORGE_LOCAL_LLM` |
+| F-N5 | **Local LLM provider** | P1 | Default via Agent: llama.cpp `http://localhost:9931` — see [`AFIRE_AI_NATIVE_PLAN.md`](AFIRE_AI_NATIVE_PLAN.md) Phase A |
 | F-N6 | **Extra texture paints** | P2 | ORM / normal maps beyond albedo `paint()` |
 
 **Explicitly deferred from C# milestone:** Forge interop (`afire_forge*`) — C++ / docs only until a later bindings pass.

@@ -27,7 +27,11 @@
 | [**FOLIAGE_ROADMAP.md**](FOLIAGE_ROADMAP.md) | Rendering / world | Grass, trees, wind, instancing, LOD |
 | [**ANIMATION_SAMPLE_ASSETS.md**](ANIMATION_SAMPLE_ASSETS.md) | Animation | Fox / CesiumMan clip tables, FSM resolve, test matrix |
 | [**BLENDER_GLTF_ANIMATION_EXPORT.md**](BLENDER_GLTF_ANIMATION_EXPORT.md) | Artists | Blender export checklist for skinned glTF |
-| [**AFIRE_SHARP.md**](AFIRE_SHARP.md) | Scripting | Sibling **afire-sharp** repo: CMake, presets, HelloCsGame debug |
+| [**AFIRE_SHARP.md**](AFIRE_SHARP.md) ([HTML](site/docs/afire-sharp.html)) | Scripting | Sibling **afire-sharp** repo: CMake, presets, HelloCsGame debug |
+| [**FORGE_ROADMAP.md**](FORGE_ROADMAP.md) ([HTML](site/docs/forge-roadmap.html)) | Modeling / AI | AfireForge / ForgeLang procedural modeling and LLM providers |
+| [**AFIRE_AGENT_ARCHITECTURE.md**](AFIRE_AGENT_ARCHITECTURE.md) ([HTML](site/docs/afire-agent-architecture.html)) | AI-native | Built-in asset agent architecture |
+| [**AFIRE_AI_NATIVE_PLAN.md**](AFIRE_AI_NATIVE_PLAN.md) ([HTML](site/docs/afire-ai-native-plan.html)) | AI-native | Phased AI-native authoring plan |
+| [**AFIRE_AI_NATIVE_PROGRESS.md**](AFIRE_AI_NATIVE_PROGRESS.md) ([HTML](site/docs/afire-ai-native-progress.html)) | AI-native | Phase progress tracker |
 | [**CSHARP_SCRIPTING.md**](CSHARP_SCRIPTING.md) | Scripting | Interop architecture, `AfireScriptHost`, managed game workflow |
 | [**COMPONENT_SCRIPT_CODEGEN.md**](COMPONENT_SCRIPT_CODEGEN.md) | Scripting | Component script catalog, regen pipeline |
 | [**BINDINGS_COVERAGE.md**](BINDINGS_COVERAGE.md) | Scripting | C# mirrors vs C++ components; closing gaps |

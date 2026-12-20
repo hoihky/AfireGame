@@ -96,19 +96,6 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
   text-decoration: none;
 }
 
-.lang-switch {
-  display: flex; align-items: center; gap: 0.25rem;
-  margin-left: 0.5rem; padding-left: 0.85rem;
-  border-left: 1px solid var(--border);
-  font-size: 0.8rem; font-weight: 600;
-}
-.lang-switch a {
-  color: var(--text-muted); text-decoration: none;
-  padding: 0.2rem 0.45rem; border-radius: 6px;
-}
-.lang-switch a:hover { color: var(--accent); background: var(--accent-soft); text-decoration: none; }
-.lang-switch a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
-
 .portfolio-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--toc-width);
@@ -489,7 +476,6 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
   .portfolio-layout { padding: 1.5rem 1rem 3rem; }
   .hero-text h1 { font-size: 1.75rem; }
   .topbar-nav { display: none; }
-  .lang-switch { margin-left: auto; border-left: none; padding-left: 0; }
   .demo-list { columns: 1; }
 }
 
@@ -1060,6 +1046,14 @@ cmake --build cmake-build-debug -j
               <tr>
                 <td><a href="site/docs/materials-and-lighting.html">Materials &amp; Lighting</a></td>
                 <td>PBR channels, IBL, texture array limits</td>
+              </tr>
+              <tr>
+                <td><a href="site/docs/afire-agent-architecture.html">AI-native Agent architecture</a></td>
+                <td>Built-in asset agent, LLM providers, code-first + optional Studio — <a href="site/docs/afire-ai-native-plan.html">plan</a> · <a href="site/docs/afire-ai-native-progress.html">progress</a></td>
+              </tr>
+              <tr>
+                <td><a href="site/docs/forge-roadmap.html">AfireForge / ForgeLang Roadmap</a></td>
+                <td>Procedural modeling, ForgeLang → glTF, agent/LLM providers</td>
               </tr>
               <tr>
                 <td><a href="site/docs/afire-editor-plan.html">Afire Editor Plan</a></td>

@@ -7,3 +7,4 @@ option(AFIRE_BUILD_EDITOR "Compile afire/editor authoring module into AfireEngin
 option(AFIRE_BUILD_AFIRE_EDITOR "Build AfireEditor standalone executable (requires AFIRE_BUILD_EDITOR)" OFF)
 option(AFIRE_BUILD_DEMO "Build AfireDemo sample executable (shell + demos)" ON)
 option(AFIRE_BUILD_GAMEPLAY "Build AfireGameplay kit (combat, pickups, game flow)" ON)
+option(AFIRE_ENABLE_AGENT "Compile built-in AfireAgent asset authoring module into AfireEngine" ON)

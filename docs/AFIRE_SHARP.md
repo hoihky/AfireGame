@@ -30,3 +30,5 @@ Architecture notes remain in this repo: [**CSHARP_SCRIPTING.md**](CSHARP_SCRIPTI
 **Consumer demos / ARPG:** sibling [**afire-template**](https://github.com/hoihky/AfireGame-template) `C#/` (class libs → AfireScriptHost). Catalog: `C#/DEMO_CATALOG.md`.
 
 **Lit render API:** [LIT_RENDER_API.md](LIT_RENDER_API.md) — use `world.Rendering().SubmitLit*` (C#: `world.Rendering.SubmitLit*`). **Scene submit parity:** [CSHARP_SCENE_SUBMIT_SYNC.md](CSHARP_SCENE_SUBMIT_SYNC.md). **Factoring:** [SCENE_SUBMIT_AND_SPATIAL_REFACTOR.md](SCENE_SUBMIT_AND_SPATIAL_REFACTOR.md).
+
+**AI-native authoring** (optional; C# games remain code-first): [AFIRE_AGENT_ARCHITECTURE.md](AFIRE_AGENT_ARCHITECTURE.md) · [AFIRE_AI_NATIVE_PLAN.md](AFIRE_AI_NATIVE_PLAN.md) · [AFIRE_AI_NATIVE_PROGRESS.md](AFIRE_AI_NATIVE_PROGRESS.md). Sibling pointer: afire-sharp `docs/AI_NATIVE.md`.

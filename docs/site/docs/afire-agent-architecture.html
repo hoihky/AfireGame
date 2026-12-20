@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI-Native Agent Architecture · Afire Game Engine</title>
+  <meta name="description" content="Afire Agent — Architecture (AI-native authoring)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../../programming-guide/site/assets/vendor/atom-one-dark.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.8/dist/mermaid.min.js"></script>
+  <script>mermaid.initialize({ startOnLoad: true, theme: 'dark', securityLevel: 'loose' });</script>
+  <script src="../../programming-guide/site/assets/vendor/highlight.min.js"></script>
+  <style id="afire-inline-theme">
+:root {
+  --bg: #f8fafc;
+  --bg-elevated: #ffffff;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --accent: #6366f1;
+  --accent-soft: #eef2ff;
+  --accent-hover: #4f46e5;
+  --code-bg: #1e293b;
+  --code-text: #e2e8f0;
+  --topbar-height: 56px;
+  --toc-width: 220px;
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 16px rgba(15, 23, 42, 0.04);
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hover); text-decoration: underline; }
+
+.site { min-height: 100vh; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: var(--topbar-height);
+  padding: 0 1.25rem;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand:hover { color: var(--accent); text-decoration: none; }
+
+.topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-left: auto;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.topbar-nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.topbar-nav a:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.portfolio-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--toc-width);
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 4rem;
+}
+
+.portfolio-main { min-width: 0; }
+
+.hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.hero-logo {
+  width: 120px;
+  height: 120px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.hero-text h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.hero-tagline {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  font-size: 0.92rem;
+}
+
+.hero-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 500;
+}
+
+.section-title {
+  margin: 2.5rem 0 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  scroll-margin-top: calc(var(--topbar-height) + 1rem);
+}
+
+.section-lead {
+  margin: 0 0 1.25rem;
+  color: var(--text-muted);
+}
+
+.subsection-title {
+  margin: 1.75rem 0 0.75rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  scroll-margin-top: calc(var(--topbar-height) + 1rem);
+}
+
+.doc-body p,
+.doc-body ul,
+.doc-body ol {
+  margin: 1rem 0;
+}
+
+.doc-body h3 {
+  font-size: 1.05rem;
+  margin-top: 1.5rem;
+}
+
+.doc-body blockquote {
+  margin: 1.25rem 0;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  color: var(--text-muted);
+}
+
+.doc-body code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: #f1f5f9;
+  padding: 0.15em 0.4em;
+  border-radius: 5px;
+  color: #be185d;
+}
+
+.doc-body pre {
+  margin: 1rem 0;
+  padding: 1rem 1.15rem;
+  background: var(--code-bg);
+  color: var(--code-text);
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  box-shadow: var(--shadow);
+}
+
+.doc-body pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+
+.doc-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  font-size: 0.95rem;
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.doc-body th,
+.doc-body td {
+  border: 1px solid var(--border);
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+}
+
+.doc-body th {
+  background: #f1f5f9;
+  font-weight: 600;
+}
+
+.doc-body tr:nth-child(even) td { background: #fafbfc; }
+
+.doc-page {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+.doc-page-footer {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 0 1.5rem 2rem;
+}
+
+.doc-body h1 {
+  margin: 0 0 1rem;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.doc-body h2 {
+  margin: 2.25rem 0 0.75rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.35rem;
+  font-weight: 700;
+  scroll-margin-top: calc(var(--topbar-height) + 1rem);
+}
+
+.doc-body h3 {
+  font-size: 1.1rem;
+  margin-top: 1.75rem;
+}
+
+.doc-body h4 {
+  font-size: 1rem;
+  margin-top: 1.25rem;
+}
+
+.doc-body hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+
+.doc-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.pillar-grid,
+.feature-grid,
+.career-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.pillar-card,
+.feature-card,
+.career-card {
+  padding: 1.15rem 1.25rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.pillar-card h3,
+.feature-card h3,
+.career-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.pillar-card p,
+.feature-card p,
+.career-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-list li {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.showcase-item {
+  margin: 0;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.showcase-item:hover {
+  border-color: #c7d2fe;
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.12);
+}
+
+.showcase-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.showcase-item figcaption {
+  padding: 0.65rem 0.85rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+.mermaid-wrap {
+  margin: 1.25rem 0;
+  padding: 1.25rem;
+  background: #1e293b;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+}
+
+.mermaid-wrap .mermaid {
+  display: flex;
+  justify-content: center;
+}
+
+.demo-list {
+  columns: 2;
+  column-gap: 2rem;
+  margin: 1rem 0;
+  padding-left: 1.25rem;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.demo-list li {
+  margin-bottom: 0.35rem;
+  break-inside: avoid;
+}
+
+.toc {
+  position: sticky;
+  top: calc(var(--topbar-height) + 1.5rem);
+  align-self: start;
+  max-height: calc(100vh - var(--topbar-height) - 3rem);
+  overflow-y: auto;
+  padding-left: 0.5rem;
+}
+
+.toc-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin: 0 0 0.75rem;
+}
+
+.toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc li { margin: 0.35rem 0; }
+
+.toc a {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  display: block;
+  line-height: 1.4;
+}
+
+.toc a:hover { color: var(--accent); }
+
+.toc-h3 { padding-left: 0.75rem; }
+
+.site-footer {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 1100px) {
+  .portfolio-layout { grid-template-columns: 1fr; }
+  .toc { display: none; }
+}
+
+@media (max-width: 600px) {
+  .hero { flex-direction: column; align-items: center; text-align: center; }
+  .hero-links { justify-content: center; }
+  .portfolio-layout { padding: 1.5rem 1rem 3rem; }
+  .hero-text h1 { font-size: 1.75rem; }
+  .topbar-nav { display: none; }
+  .demo-list { columns: 1; }
+}
+
+pre code.hljs{display:block;overflow-x:auto;padding:1em}code.hljs{padding:3px 5px}.hljs{color:#abb2bf;background:#282c34}.hljs-comment,.hljs-quote{color:#5c6370;font-style:italic}.hljs-doctag,.hljs-formula,.hljs-keyword{color:#c678dd}.hljs-deletion,.hljs-name,.hljs-section,.hljs-selector-tag,.hljs-subst{color:#e06c75}.hljs-literal{color:#56b6c2}.hljs-addition,.hljs-attribute,.hljs-meta .hljs-string,.hljs-regexp,.hljs-string{color:#98c379}.hljs-attr,.hljs-number,.hljs-selector-attr,.hljs-selector-class,.hljs-selector-pseudo,.hljs-template-variable,.hljs-type,.hljs-variable{color:#d19a66}.hljs-bullet,.hljs-link,.hljs-meta,.hljs-selector-id,.hljs-symbol,.hljs-title{color:#61aeee}.hljs-built_in,.hljs-class .hljs-title,.hljs-title.class_{color:#e6c07b}.hljs-emphasis{font-style:italic}.hljs-strong{font-weight:700}.hljs-link{text-decoration:underline}
+</style>
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <a href="../../index.html" class="brand">Afire Game Engine</a>
+      <nav class="topbar-nav" aria-label="Primary">
+        <a href="../../index.html#documentation">Documentation</a>
+        <a href="../../programming-guide/site/index.html">Programming guide</a>
+        <a href="https://github.com/hoihky/AfireGame" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <main class="doc-page">
+      <article class="doc-body">
+        <h1 id="afire-agent-architecture-ai-native-authoring">Afire Agent — Architecture (AI-native authoring)</h1>
+<blockquote>
+<p><strong>Status:</strong> Design locked for implementation. Progress: <a href="afire-ai-native-progress.html"><code>AFIRE_AI_NATIVE_PROGRESS.md</code></a>. Phased plan: <a href="afire-ai-native-plan.html"><code>AFIRE_AI_NATIVE_PLAN.md</code></a>.<br />
+<strong>Related:</strong> <a href="forge-roadmap.html"><code>FORGE_ROADMAP.md</code></a>, <a href="forge/ai-system-prompt.md"><code>forge/ai-system-prompt.md</code></a>, <a href="../../programming-guide/site/1-overview-architecture/15-afireforge.html"><code>programming-guide/1-overview-architecture/15-afireforge.md</code></a>.</p>
+</blockquote>
+<p>This document defines how Afire becomes an <strong>AI-native game engine</strong> while remaining a <strong>code-first</strong> runtime: AI Agent and Afire Studio accelerate authoring; they never replace or gate the public C++ / C# game APIs.</p>
+<hr />
+<h2 id="1-product-intent">1. Product intent</h2>
+<p>Creators can type natural-language prompts (primarily in <strong>Afire Studio</strong>) to generate game-ready assets that land under the project asset tree and load at runtime like hand-authored content.</p>
+<p><strong>Core loop:</strong> Prompt → structured <code>AgentJob</code> → LLM proposes (ForgeLang / JSON) → <strong>deterministic engine bake</strong> → files + import → Accept/Reject → runtime uses assets <strong>with LLM offline</strong>.</p>
+<hr />
+<h2 id="2-locked-requirements">2. Locked requirements</h2>
+<ol>
+<li><strong>Local LLM default</strong> — llama.cpp server at <code>http://localhost:9931</code> (OpenAI-compatible chat). <strong>Cloud HTTP provider</strong> is fully implemented and selectable (<code>AFIRE_AGENT_LLM=local|cloud</code>, default <code>local</code>).</li>
+<li><strong>Original OOP / SOLID code</strong> — Strategy (providers), Factory (selection), Command (undo), Observer (job progress), Template Method (<code>IAssetBakePipeline</code>). No pasted Internet snippets.</li>
+<li><strong>Regression tests</strong> per provider and modality; existing Forge / scene / VFX / demos must stay green.</li>
+<li><strong>Library-first</strong> — if SastrugiUI lacks docking (etc.), build it in SastrugiUI before Studio workarounds.</li>
+<li><strong>Flexible / extensible</strong> — modality and provider plugins; shared editor services for AfireEditor and Studio.</li>
+<li><strong>Runtime first</strong> — engine generators and bake paths before Studio chrome.</li>
+<li><strong>No breakages</strong> — additive APIs; feature flags (<code>AFIRE_ENABLE_AGENT</code>, …).</li>
+<li><strong>Low memory + low latency</strong> — see §6.</li>
+<li><strong>Optional AI / Studio</strong> — hand-authored C++ / C# games remain first-class; no runtime dependency on Agent, Studio, or LLM.</li>
+<li><strong>Documented plan + progress</strong> — this file + plan + progress under <code>docs/</code>; siblings link here.</li>
+<li><strong>Parallel with other runtime roadmaps</strong> — AI-native work must proceed <strong>alongside</strong> (not instead of, and not blocking) other engine programs such as physics, 3D animation completeness, water/foliage, lighting, and editor milestones. Additive modules, feature flags, and narrow PRs keep tracks independent.</li>
+</ol>
+<hr />
+<h2 id="3-code-first-flexibility-mandatory">3. Code-first flexibility (mandatory)</h2>
+<p>Developers must be able to write entire games by calling public APIs only:</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Entry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C++</td>
+<td>Link <code>AfireEngine</code>, use ECS / <code>WorldAssets</code> / render submit APIs</td>
+</tr>
+<tr>
+<td>C#</td>
+<td><code>Afire.Bindings</code> + <code>Afire.Scripting</code> loaded by <code>AfireScriptHost</code></td>
+</tr>
+<tr>
+<td>Templates</td>
+<td><code>afire-template</code> C++/C# samples</td>
+</tr>
+</tbody>
+</table>
+<div class="mermaid-wrap"><div class="mermaid">flowchart LR
+  Dev[Developer]
+  Cpp[Cpp_links_AfireEngine]
+  Cs[Csharp_via_AfireScriptHost]
+  Engine[AfireEngine_runtime]
+  Assets[Hand_or_DCC_assets]
+  Dev --> Cpp
+  Dev --> Cs
+  Cpp --> Engine
+  Cs --> Engine
+  Assets --> Engine</div></div>
+<ul>
+<li>AI/Studio are <strong>accelerators</strong>, not required toolchain steps.</li>
+<li>Generated files are normal <code>assets/</code> keys — interchangeable with hand-made art.</li>
+<li>Game samples/templates must not require Agent or llama.cpp.</li>
+</ul>
+<hr />
+<h2 id="4-system-context">4. System context</h2>
+<div class="mermaid-wrap"><div class="mermaid">flowchart LR
+  User[Creator]
+  Llama[llama.cpp_localhost_9931]
+  Cloud[Cloud_LLM_API]
+
+  subgraph studioRepo [afire-studio]
+    StudioUI[AfireStudio_GUI]
+    Host[AfireStudio.NativeHost]
+  end
+
+  subgraph sastrugiRepo [SastrugiUI]
+    Dock[Docking_PropertyGrid_Palette]
+  end
+
+  subgraph engineRepo [afire_runtime]
+    Agent[AfireAgent]
+    Gen[BakePipelines]
+    Assets[WorldAssets_Disk]
+    EditorCpp[AfireEditor_reference]
+    Runtime[AfireEngine_Play]
+  end
+
+  subgraph sharpRepo [afire-sharp]
+    Bindings[Afire.Bindings]
+    ScriptHost[AfireScriptHost_games]
+  end
+
+  User --> StudioUI
+  User --> EditorCpp
+  StudioUI --> Dock
+  StudioUI --> Host
+  Host --> Agent
+  EditorCpp --> Agent
+  Agent --> Llama
+  Agent --> Cloud
+  Agent --> Gen
+  Gen --> Assets
+  Assets --> Runtime
+  Assets --> StudioUI
+  Runtime --> ScriptHost
+  ScriptHost --> Bindings
+  Bindings --> Runtime</div></div>
+<h3 id="layer-ownership">Layer ownership</h3>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AfireAgent (C++)</strong></td>
+<td>Job queue, modality routing, validation, repair loop, provenance <code>*.afiregen.json</code></td>
+</tr>
+<tr>
+<td><strong>LLM providers</strong></td>
+<td><code>IAgentLlmProvider</code> — Local (default), Cloud, Passthrough (CI)</td>
+</tr>
+<tr>
+<td><strong>Bake pipelines</strong></td>
+<td>Forge mesh, texture, material, VFX, audio, tilemap, world params, prefab, scene, sprites/anim</td>
+</tr>
+<tr>
+<td><strong>Import</strong></td>
+<td><code>GltfPrefabImporter</code>, <code>SceneSerializer</code>, catalog refresh</td>
+</tr>
+<tr>
+<td><strong>afirestudio_host_</strong>*</td>
+<td>Editor/agent ABI only — <strong>not</strong> game <code>AfireInterop</code></td>
+</tr>
+<tr>
+<td><strong>Afire Studio</strong></td>
+<td>Prompt UX, Accept/Reject, docked panels (after Sastrugi docking is solid)</td>
+</tr>
+<tr>
+<td><strong>afire-sharp</strong></td>
+<td>Runtime consumption of assets; additive APIs later; never gate games on Agent</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-llm-providers-strategy-factory">5. LLM providers (Strategy + Factory)</h2>
+<ul>
+<li><strong><code>LocalLlamaCppProvider</code> (DEFAULT):</strong> base URL <code>http://localhost:9931</code>, <code>/v1/chat/completions</code>.</li>
+<li><strong><code>HttpCloudLlmProvider</code>:</strong> <code>AFIRE_AGENT_CLOUD_ENDPOINT</code>, <code>AFIRE_AGENT_API_KEY</code>, model id — never commit secrets.</li>
+<li><strong><code>LlmProviderFactory</code>:</strong> <code>AFIRE_AGENT_LLM=local|cloud</code> (default <code>local</code>).</li>
+<li><strong>Passthrough:</strong> deterministic fixtures for CI without a live server.</li>
+<li>Forge <code>IForgePromptProvider</code> adapters reuse the same providers.</li>
+</ul>
+<p>Model weights stay <strong>out-of-process</strong> (llama.cpp). The engine does not embed large models.</p>
+<hr />
+<h2 id="6-performance-memory-latency">6. Performance (memory + latency)</h2>
+<p><strong>Goals:</strong> bounded peak RAM during generation; low time-to-preview; no blocking of UI/render main thread.</p>
+<p><strong>Rules:</strong></p>
+<ul>
+<li>Out-of-process LLM; single heavy job by default (small configurable queue).</li>
+<li>Stream/discard completions after parse; compact provenance only.</li>
+<li>Fail-fast validation before CSG/mesh/texture work; capped repair retries.</li>
+<li>Bake off main thread; main-thread <code>Pump</code> / <code>WorldAssets</code> register only.</li>
+<li>Cap triangles, texture size, VFX budgets; write to <code>assets/generated/</code> without duplicate residency.</li>
+<li>Purge scratch on Reject/cancel; lazy low-LOD preview when useful.</li>
+<li>Stage timing telemetry (LLM → validate → bake → import) for budgets/tests.</li>
+</ul>
+<hr />
+<h2 id="7-user-interaction-flow">7. User interaction flow</h2>
+<div class="mermaid-wrap"><div class="mermaid">sequenceDiagram
+  actor User
+  participant Studio as AfireStudio
+  participant Host as NativeHost
+  participant Agent as AfireAgent
+  participant LLM as Local_or_Cloud
+  participant Bake as BakePipeline
+  participant Disk as assets_generated
+
+  User->>Studio: Prompt_and_modality
+  Studio->>Host: agent_submit
+  Host->>Agent: Enqueue_job
+  Agent->>LLM: Chat_system_card_schema
+  LLM-->>Agent: ForgeLang_or_JSON
+  Agent->>Agent: Validate_repair
+  Agent->>Bake: Deterministic_bake
+  Bake->>Disk: Asset_plus_afiregen
+  Agent-->>Studio: Preview_ready
+  User->>Studio: Accept_or_Reject
+  Note over Disk: Runtime_loads_without_LLM</div></div>
+<p>Studio and <strong>AfireEditor</strong> both call the <strong>same</strong> <code>AfireAgent</code> API. Games use only runtime asset APIs.</p>
+<hr />
+<h2 id="8-generation-domains">8. Generation domains</h2>
+<p><strong>v1+ art modalities:</strong> mesh, texture, material, VFX, scene, sprites/atlases, 2D/3D animation, audio, tilemaps, world params (terrain/foliage/water/sky), prefabs, collision extras, LOD/variants, environment volumes.</p>
+<p><strong>Later / separate tracks:</strong> shader graphs, dialogue/quests, gameplay AI, HUD layout, navmesh-as-primary, multiplayer.</p>
+<p><strong>Process:</strong> style bible (bounded), Accept/Reject + undo, provenance/seeds, allowlists + prompt-injection hardening.</p>
+<p>On-disk layout: <code>assets/generated/&lt;modality&gt;/&lt;jobId&gt;/</code> + <code>*.afiregen.json</code>.</p>
+<hr />
+<h2 id="9-parallelism-with-other-engine-plans">9. Parallelism with other engine plans</h2>
+<p>AI-native is <strong>one program among many</strong>. Examples of peer tracks (non-exhaustive): physics system plans, 3D animation completeness, water/foliage roadmaps, scene/rendering gaps, Afire Editor milestones, C# bindings coverage.</p>
+<p><strong>Rules so tracks stay parallel:</strong></p>
+<ul>
+<li>Own code under clear modules (<code>afire/agent/</code>, bake pipelines, Studio Agent UI) — avoid drive-by rewrites of unrelated subsystems.</li>
+<li>Prefer <strong>additive</strong> APIs and <code>AFIRE_ENABLE_AGENT</code> (and similar) flags; default-off until a slice is green.</li>
+<li>Do not require unrelated roadmaps to finish before Agent work (or vice versa), except for <strong>explicit dependencies</strong> (e.g. a modality that consumes a new animation clip API waits only on that API surface).</li>
+<li>CI/regression: Agent changes must not break demos/tests owned by other tracks; other tracks must not need Agent/LLM to build.</li>
+<li>Coordinate shared files (e.g. <code>WorldAssets</code>, serializers) with small, reviewable diffs and stable contracts.</li>
+</ul>
+<p>See also peer docs: <a href="animation-3d-roadmap.html"><code>ANIMATION_3D_ROADMAP.md</code></a>, <a href="afire-editor-plan.html"><code>AFIRE_EDITOR_PLAN.md</code></a>, <a href="scene-and-rendering-gaps.html"><code>SCENE_AND_RENDERING_GAPS.md</code></a>, <a href="water-roadmap.html"><code>WATER_ROADMAP.md</code></a>, <a href="foliage-roadmap.html"><code>FOLIAGE_ROADMAP.md</code></a>, <a href="vfx-roadmap.html"><code>VFX_ROADMAP.md</code></a>.</p>
+<h2 id="10-engineering-checklist-every-change">10. Engineering checklist (every change)</h2>
+<ul>
+<li>[ ] Original OOP/SOLID; clear interfaces at boundaries</li>
+<li>[ ] Library gaps fixed in owning repo first</li>
+<li>[ ] Runtime generators preferred over Studio-only hacks</li>
+<li>[ ] New regression tests; existing suites still green</li>
+<li>[ ] Hand-authored C++/C# paths still build and run without Agent</li>
+<li>[ ] Memory/latency rules respected</li>
+<li>[ ] Change stays parallel-friendly (additive, flagged, no unrelated roadmap blockage)</li>
+<li>[ ] Progress doc updated (<a href="afire-ai-native-progress.html"><code>AFIRE_AI_NATIVE_PROGRESS.md</code></a>)</li>
+<li>[ ] No secrets or absolute home paths committed</li>
+</ul>
+<hr />
+<h2 id="11-privacy">11. Privacy</h2>
+<ul>
+<li>API keys and cloud URLs: environment / user settings only.</li>
+<li>See <a href="PATHS_AND_PRIVACY.md"><code>PATHS_AND_PRIVACY.md</code></a>. Run <code>./tools/check-paths-privacy.sh</code> before push when available.</li>
+</ul>
+      </article>
+    </main>
+
+    <footer class="site-footer doc-page-footer">
+      <p>
+        <a href="../../index.html">← Back to Afire home</a>
+        · <a href="https://github.com/hoihky/AfireGame" target="_blank" rel="noopener">GitHub</a>
+      </p>
+    </footer>
+  </div>
+  <script>
+    document.querySelectorAll('pre code').forEach((block) => {
+      if (block.classList.contains('language-mermaid')) return;
+      if (typeof hljs !== 'undefined') hljs.highlightElement(block);
+    });
+  </script>
+</body>
+</html>

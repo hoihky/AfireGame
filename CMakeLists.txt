@@ -1144,6 +1144,16 @@ set(AFIRE_ENGINE_SOURCES
         src/afire/forge/providers/PassthroughForgeProvider.cpp
         src/afire/forge/providers/HttpCloudForgeProvider.cpp
         src/afire/forge/providers/LocalLlmForgeProvider.cpp
+        src/afire/agent/providers/AgentHttpClient.cpp
+        src/afire/agent/providers/PassthroughLlmProvider.cpp
+        src/afire/agent/providers/LocalLlamaCppProvider.cpp
+        src/afire/agent/providers/HttpCloudLlmProvider.cpp
+        src/afire/agent/providers/LlmProviderFactory.cpp
+        src/afire/agent/AgentProvenance.cpp
+        src/afire/agent/bake/MeshBakePipeline.cpp
+        src/afire/agent/bake/JsonParamBakePipeline.cpp
+        src/afire/agent/ForgeLlmPromptAdapter.cpp
+        src/afire/agent/AfireAgent.cpp
         src/afire/ecs/components/physics/3d/PhysicsContactListener3DComponent.cpp
         src/afire/ecs/components/physics/3d/PhysicsAttachedBody3DComponent.cpp
         src/afire/animation/character/KinematicCharacterMotor.cpp
@@ -1218,6 +1228,11 @@ if (AFIRE_BUILD_EDITOR)
     target_compile_definitions(AfireEngine PUBLIC AFIRE_HAS_EDITOR=1)
 else ()
     target_compile_definitions(AfireEngine PUBLIC AFIRE_HAS_EDITOR=0)
+endif ()
+if (AFIRE_ENABLE_AGENT)
+    target_compile_definitions(AfireEngine PUBLIC AFIRE_ENABLE_AGENT=1)
+else ()
+    target_compile_definitions(AfireEngine PUBLIC AFIRE_ENABLE_AGENT=0)
 endif ()
 
 target_include_directories(AfireEngine PUBLIC
