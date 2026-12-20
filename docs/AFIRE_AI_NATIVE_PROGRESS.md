@@ -114,7 +114,7 @@
 
 - [x] Hand-authored C++ game linking `AfireEngine` builds without calling Agent
 - [x] Hand-authored C# game via `AfireScriptHost` builds without Agent/Studio
-- [x] No secrets or `/Users/...` paths in committed agent config
+- [x] No secrets or absolute home-directory paths in committed agent config
 - [x] Generation path respects memory/latency rules (architecture §6) — one heavy job per `Pump`, bounded cache
 - [x] Existing Forge / relevant unit tests green after each runtime phase
 - [x] AI-native changes remain parallel-friendly (additive + flagged)

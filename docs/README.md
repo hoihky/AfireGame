@@ -10,6 +10,7 @@
 | [**programming-guide/**](programming-guide/index.md) | Game devs | Multi-part tutorial (tilemaps, TMX import, gameplay grid, pathfinding, **2D platformer components**), [**Gameplay kit**](programming-guide/1-overview-architecture/09-gameplay-kit.md), [**UI toolkits**](programming-guide/1-overview-architecture/08-ui-and-toolkits.md), [**component reference**](programming-guide/1-overview-architecture/07-game-component-reference.md) (~141 built-in kinds / 142 enum values incl. `Unknown`) |
 | [**GLTF_DISPLAY_ROADMAP.md**](GLTF_DISPLAY_ROADMAP.md) | Rendering / assets | glTF display compatibility phases and test matrix |
 | [**ARCHITECTURE_AND_DEVELOPER_GUIDE.md**](ARCHITECTURE_AND_DEVELOPER_GUIDE.md) | Engine & gameplay devs | Loop, ECS, rendering, feature catalog |
+| [**System Architecture slides**](site/docs/afire-system-architecture.html) ([PPTX](Afire_System_Architecture.pptx)) | Everyone | Interactive HTML deck — regenerate via `python3 docs/generate_architecture_pptx.py` (HTML via `tools/pptx_to_html.py`) |
 | [**SCENE_AND_RENDERING_GAPS.md**](SCENE_AND_RENDERING_GAPS.md) | Gameplay devs | C++ public API gaps — scene, ECS, rendering (`include/afire/`) |
 | [**LIT_RENDER_API.md**](LIT_RENDER_API.md) | Game + tools devs | **Blessed** `world.Rendering().SubmitLit*` contract |
 | [**SCENE_SUBMIT_AND_SPATIAL_REFACTOR.md**](SCENE_SUBMIT_AND_SPATIAL_REFACTOR.md) | Engine devs | Submit pipeline + spatial tree factoring; C# sync pointers |

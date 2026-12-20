@@ -1240,6 +1240,20 @@ def main():
     assert_no_privacy_leak(prs)
     prs.save(str(OUT))
     print(f"Wrote {OUT_LOG} ({len(prs.slides)} slides)")
+    # Also emit browsable HTML under docs/site/docs/
+    try:
+        import importlib.util
+        import sys
+
+        html_mod = _DOCS_DIR / "generate_architecture_html.py"
+        spec = importlib.util.spec_from_file_location("generate_architecture_html", html_mod)
+        if spec and spec.loader:
+            mod = importlib.util.module_from_spec(spec)
+            sys.modules[spec.name] = mod
+            spec.loader.exec_module(mod)
+            mod.main()
+    except Exception as exc:  # noqa: BLE001 — keep PPTX success even if HTML helper fails
+        print(f"HTML render skipped: {exc}", file=__import__("sys").stderr)
 
 
 if __name__ == "__main__":

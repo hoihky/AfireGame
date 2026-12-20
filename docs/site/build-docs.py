@@ -220,6 +220,13 @@ def main() -> None:
         build_page(src, out_name, title)
     print(f"Done — {len(PAGES)} pages in {OUT_DIR.relative_to(DOCS_ROOT)}/")
 
+    # Architecture PPTX → HTML slide deck (if PPTX present)
+    slides_html = DOCS_ROOT / "generate_architecture_html.py"
+    if slides_html.is_file() and (DOCS_ROOT / "Afire_System_Architecture.pptx").is_file():
+        import subprocess
+
+        subprocess.run([sys.executable, str(slides_html)], check=True)
+
     ensure = DOCS_ROOT / "ensure-html-theme.py"
     if ensure.is_file():
         import subprocess
