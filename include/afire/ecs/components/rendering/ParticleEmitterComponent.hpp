@@ -120,7 +120,7 @@ private:
 
     void EnsureSlotCapacity();
     void SpawnOne(const Vector3& origin, const Vector3& worldEmissionDir);
-    void SpawnOneWithBasis(const Vector3& origin, const Vector3& basisDir, float spreadScale) noexcept;
+    [[nodiscard]] bool SpawnOneWithBasis(const Vector3& origin, const Vector3& basisDir, float spreadScale) noexcept;
     void BurstRing(GameObject& owner, std::uint32_t count, const Vector3& origin);
     [[nodiscard]] Vector3 ResolveEmissionDirection(const GameObject& owner) const;
     [[nodiscard]] float Random01() noexcept;

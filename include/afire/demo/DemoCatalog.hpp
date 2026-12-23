@@ -49,6 +49,8 @@ enum class DemoStorageId : std::uint8_t {
     SkinnedMultiMaterial3D,
     FpsCampaign3D,
     ForgeShowcase3D,
+    ChristmasTree2D,
+    ChristmasTree3D,
 #if AFIRE_HAS_EDITOR
     AfireEditor,
 #endif

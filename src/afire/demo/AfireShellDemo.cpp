@@ -12,6 +12,8 @@
 #include "afire/demo/SkyDemo.hpp"
 #include "afire/demo/VfxShowcaseDemo.hpp"
 #include "afire/demo/VfxShowcase2DDemo.hpp"
+#include "afire/demo/ChristmasTree2DDemo.hpp"
+#include "afire/demo/ChristmasTree3DDemo.hpp"
 #include "afire/demo/AfirePixShowcase2DDemo.hpp"
 #include "afire/demo/GameFlow2DProductPathDemo.hpp"
 #include "afire/demo/FoliageWindDemo.hpp"
@@ -298,6 +300,16 @@ public:
             if (context.GetInput().IsKeyPressedThisFrame(GLFW_KEY_ESCAPE)) {
                 ReturnToMenu(context);
             }
+        } else if (mode == DemoMode::ChristmasTree2D) {
+            christmasTree2DDemo.Simulate(timing, context, GetWorld());
+            if (context.GetInput().IsKeyPressedThisFrame(GLFW_KEY_ESCAPE)) {
+                ReturnToMenu(context);
+            }
+        } else if (mode == DemoMode::ChristmasTree3D) {
+            christmasTree3DDemo.Simulate(timing, context, GetWorld());
+            if (context.GetInput().IsKeyPressedThisFrame(GLFW_KEY_ESCAPE)) {
+                ReturnToMenu(context);
+            }
         } else if (mode == DemoMode::AfirePixShowcase2D) {
             afirePixShowcase2DDemo.Simulate(timing, context, GetWorld());
             if (context.GetInput().IsKeyPressedThisFrame(GLFW_KEY_ESCAPE)) {
@@ -396,6 +408,10 @@ public:
             waterLakeDemo.Render(GetScene(), GetWorld(), context);
         } else if (mode == DemoMode::VfxShowcase2D) {
             vfxShowcase2DDemo.Render(GetScene(), GetWorld(), context);
+        } else if (mode == DemoMode::ChristmasTree2D) {
+            christmasTree2DDemo.Render(GetScene(), GetWorld(), context);
+        } else if (mode == DemoMode::ChristmasTree3D) {
+            christmasTree3DDemo.Render(GetScene(), GetWorld(), context);
         } else if (mode == DemoMode::AfirePixShowcase2D) {
             afirePixShowcase2DDemo.Render(GetScene(), GetWorld(), context);
         } else if (mode == DemoMode::GameFlow2DProductPath) {
@@ -601,6 +617,23 @@ public:
         vfxShowcase2DDemo.Load(GetWorld(), context);
         vfxShowcase2DLoaded = true;
         mode = DemoMode::VfxShowcase2D;
+        context.GetInput().SetCursorCaptured(false);
+    }
+
+    void EnterChristmasTree2DDemo(IEngineContext& context) {
+        UnloadAllActiveDemos(context);
+        christmasTree2DDemo.Load(GetWorld(), context);
+        christmasTree2DLoaded = true;
+        mode = DemoMode::ChristmasTree2D;
+        context.GetInput().SetCursorCaptured(false);
+    }
+
+    void EnterChristmasTree3DDemo(IEngineContext& context) {
+        UnloadAllActiveDemos(context);
+        christmasTree3DDemo.Load(GetWorld(), context);
+        christmasTree3DLoaded = true;
+        mode = DemoMode::ChristmasTree3D;
+        // Cinematic fly-around starts with a free cursor; C toggles free-fly capture.
         context.GetInput().SetCursorCaptured(false);
     }
 
@@ -961,6 +994,14 @@ private:
             vfxShowcase2DDemo.Unload(GetWorld());
             vfxShowcase2DLoaded = false;
         }
+        if (christmasTree2DLoaded) {
+            christmasTree2DDemo.Unload(GetWorld());
+            christmasTree2DLoaded = false;
+        }
+        if (christmasTree3DLoaded) {
+            christmasTree3DDemo.Unload(GetWorld());
+            christmasTree3DLoaded = false;
+        }
         if (afirePixShowcase2DLoaded) {
             afirePixShowcase2DDemo.Unload(GetWorld());
             afirePixShowcase2DLoaded = false;
@@ -1043,6 +1084,8 @@ private:
                 &ShellGame::EnterSkinnedMultiMaterial3DDemo,
                 &ShellGame::EnterFpsCampaign3DDemo,
                 &ShellGame::EnterForgeShowcase3DDemo,
+                &ShellGame::EnterChristmasTree2DDemo,
+                &ShellGame::EnterChristmasTree3DDemo,
 #if AFIRE_HAS_EDITOR
                 &ShellGame::EnterAfireEditorDemo,
 #endif
@@ -1251,6 +1294,10 @@ private:
     bool waterLakeDemoLoaded = false;
     VfxShowcase2DDemo vfxShowcase2DDemo{};
     bool vfxShowcase2DLoaded = false;
+    ChristmasTree2DDemo christmasTree2DDemo{};
+    bool christmasTree2DLoaded = false;
+    ChristmasTree3DDemo christmasTree3DDemo{};
+    bool christmasTree3DLoaded = false;
     AfirePixShowcase2DDemo afirePixShowcase2DDemo{};
     bool afirePixShowcase2DLoaded = false;
     GameFlow2DProductPathDemo gameFlow2DProductPathDemo{};

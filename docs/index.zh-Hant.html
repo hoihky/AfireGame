@@ -403,6 +403,104 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
   border-top: 1px solid var(--border);
 }
 
+.video-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.15rem;
+  margin: 1.25rem 0 2rem;
+}
+
+.video-card {
+  margin: 0;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.video-card figcaption {
+  padding: 0.7rem 0.9rem 0.9rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+.video-card figcaption strong {
+  display: block;
+  color: var(--text);
+  font-size: 0.95rem;
+  margin-bottom: 0.15rem;
+}
+
+.video-frame {
+  position: relative;
+  background: #0f172a;
+  aspect-ratio: 16 / 9;
+}
+
+.video-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #0f172a;
+}
+
+.video-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.15), rgba(15, 23, 42, 0.45)),
+    center / cover no-repeat var(--poster);
+  color: #fff;
+}
+
+.video-play:hover .video-play-icon,
+.video-play:focus-visible .video-play-icon {
+  transform: scale(1.06);
+  background: rgba(99, 102, 241, 0.95);
+}
+
+.video-play:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.video-play-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.88);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.35);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.video-play-icon::before {
+  content: "";
+  display: block;
+  width: 0;
+  height: 0;
+  margin-left: 0.2rem;
+  border-style: solid;
+  border-width: 0.7rem 0 0.7rem 1.15rem;
+  border-color: transparent transparent transparent #fff;
+}
+
+.video-frame.is-playing .video-play {
+  display: none;
+}
+
 .mermaid-wrap {
   margin: 1.25rem 0;
   padding: 1.25rem;
@@ -885,6 +983,90 @@ int main() {
             按 <kbd>TAB</kbd> 返回啟動器。按 <kbd>H</kbd> 檢視示範幫助、<kbd>F3</kbd> 顯示 FPS 疊加層（預設隱藏）。
           </p>
 
+          <h3 class="subsection-title" id="showcase-videos">示範影片</h3>
+          <p class="section-lead">
+            點擊卡片即可播放。影片預設暫停，不會自動載入整段內容。
+          </p>
+          <div class="video-showcase-grid">
+            <figure class="video-card">
+              <div class="video-frame" style="--poster: url('media/showcase-video-christmas-3d-poster.png')">
+                <video
+                  preload="none"
+                  playsinline
+                  controls
+                  poster="media/showcase-video-christmas-3d-poster.png"
+                  aria-label="聖誕樹 3D 示範影片">
+                  <source src="media/showcase-video-christmas-3d.mp4" type="video/mp4">
+                </video>
+                <button type="button" class="video-play" aria-label="播放聖誕樹 3D 示範">
+                  <span class="video-play-icon" aria-hidden="true"></span>
+                </button>
+              </div>
+              <figcaption>
+                <strong>聖誕樹 3D</strong>
+                夜間降雪、閃爍燈泡，以及面向相機的樹頂星星。
+              </figcaption>
+            </figure>
+            <figure class="video-card">
+              <div class="video-frame" style="--poster: url('media/showcase-video-christmas-2d-poster.png')">
+                <video
+                  preload="none"
+                  playsinline
+                  controls
+                  poster="media/showcase-video-christmas-2d-poster.png"
+                  aria-label="聖誕樹 2D 示範影片">
+                  <source src="media/showcase-video-christmas-2d.mp4" type="video/mp4">
+                </video>
+                <button type="button" class="video-play" aria-label="播放聖誕樹 2D 示範">
+                  <span class="video-play-icon" aria-hidden="true"></span>
+                </button>
+              </div>
+              <figcaption>
+                <strong>聖誕樹 2D</strong>
+                正交夜間場景，含降雪與發光裝飾燈。
+              </figcaption>
+            </figure>
+            <figure class="video-card">
+              <div class="video-frame" style="--poster: url('media/showcase-video-02-poster.png')">
+                <video
+                  preload="none"
+                  playsinline
+                  controls
+                  poster="media/showcase-video-02-poster.png"
+                  aria-label="角色相機示範影片">
+                  <source src="media/showcase-02.mp4" type="video/mp4">
+                </video>
+                <button type="button" class="video-play" aria-label="播放角色相機示範">
+                  <span class="video-play-icon" aria-hidden="true"></span>
+                </button>
+              </div>
+              <figcaption>
+                <strong>角色相機</strong>
+                第三人稱 glTF 角色，含行走 / 奔跑動畫。
+              </figcaption>
+            </figure>
+            <figure class="video-card">
+              <div class="video-frame" style="--poster: url('media/showcase-video-04-poster.png')">
+                <video
+                  preload="none"
+                  playsinline
+                  controls
+                  poster="media/showcase-video-04-poster.png"
+                  aria-label="地形示範影片">
+                  <source src="media/showcase-04.mp4" type="video/mp4">
+                </video>
+                <button type="button" class="video-play" aria-label="播放地形示範">
+                  <span class="video-play-icon" aria-hidden="true"></span>
+                </button>
+              </div>
+              <figcaption>
+                <strong>地形</strong>
+                高度場筆刷抬升 / 降低，配合飛行相機。
+              </figcaption>
+            </figure>
+          </div>
+
+          <h3 class="subsection-title" id="showcase-screenshots">截圖</h3>
           <div class="showcase-grid">
             <figure class="showcase-item">
               <img src="media/showcase-01.png" alt="Afire 示範截圖 1" loading="lazy">
@@ -1123,6 +1305,8 @@ cmake --build cmake-build-debug -j
           <li class="toc-h3"><a href="#features">2D 繪製</a></li>
           <li><a href="#programming-guide">程式指南</a></li>
           <li><a href="#showcase">展示</a></li>
+          <li class="toc-h3"><a href="#showcase-videos">示範影片</a></li>
+          <li class="toc-h3"><a href="#showcase-screenshots">截圖</a></li>
           <li><a href="#quick-start">快速上手</a></li>
           <li><a href="#documentation">延伸閱讀</a></li>
           <li class="toc-h3"><a href="site/docs/csharp-scripting.html">C# 腳本</a></li>
@@ -1132,5 +1316,36 @@ cmake --build cmake-build-debug -j
       </aside>
     </main>
   </div>
+  <script>
+    (function () {
+      document.querySelectorAll(".video-frame").forEach(function (frame) {
+        var video = frame.querySelector("video");
+        var playBtn = frame.querySelector(".video-play");
+        if (!video || !playBtn) {
+          return;
+        }
+        function markPlaying() {
+          frame.classList.add("is-playing");
+        }
+        function markIdle() {
+          if (video.paused) {
+            frame.classList.remove("is-playing");
+          }
+        }
+        playBtn.addEventListener("click", function () {
+          markPlaying();
+          var playPromise = video.play();
+          if (playPromise && typeof playPromise.catch === "function") {
+            playPromise.catch(function () {
+              markIdle();
+            });
+          }
+        });
+        video.addEventListener("play", markPlaying);
+        video.addEventListener("pause", markIdle);
+        video.addEventListener("ended", markIdle);
+      });
+    })();
+  </script>
 </body>
 </html>

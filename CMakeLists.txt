@@ -575,6 +575,8 @@ set(AFIRE_ENGINE_DEMO_SOURCES
         src/afire/demo/TerrainDemo.cpp
         src/afire/demo/VfxShowcaseDemo.cpp
         src/afire/demo/VfxShowcase2DDemo.cpp
+        src/afire/demo/ChristmasTree2DDemo.cpp
+        src/afire/demo/ChristmasTree3DDemo.cpp
         src/afire/demo/AfirePixAtlasLoad.cpp
         src/afire/demo/AfirePixShowcase2DDemo.cpp
         src/afire/demo/GameFlow2DProductPathDemo.cpp

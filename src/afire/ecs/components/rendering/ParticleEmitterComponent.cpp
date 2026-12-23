@@ -102,7 +102,7 @@ Vector3 ParticleEmitterComponent::ResolveEmissionDirection(const GameObject& own
     return dir.Normalized();
 }
 
-void ParticleEmitterComponent::SpawnOneWithBasis(
+bool ParticleEmitterComponent::SpawnOneWithBasis(
         const Vector3& origin,
         const Vector3& basisDir,
         const float spreadScale) noexcept {
@@ -134,13 +134,14 @@ void ParticleEmitterComponent::SpawnOneWithBasis(
             }
             const float sp = speedMin + Random01() * (speedMax - speedMin);
             p.velocity = dir * sp;
-            return;
+            return true;
         }
     }
+    return false;
 }
 
 void ParticleEmitterComponent::SpawnOne(const Vector3& origin, const Vector3& worldEmissionDir) {
-    SpawnOneWithBasis(origin, worldEmissionDir, 1.0F);
+    (void)SpawnOneWithBasis(origin, worldEmissionDir, 1.0F);
 }
 
 void ParticleEmitterComponent::BurstRing(
@@ -172,7 +173,7 @@ void ParticleEmitterComponent::BurstRing(
         } else {
             basis = basis.Normalized();
         }
-        SpawnOneWithBasis(spawnPos, basis, 0.18F);
+        (void)SpawnOneWithBasis(spawnPos, basis, 0.18F);
     }
 }
 
@@ -182,8 +183,12 @@ void ParticleEmitterComponent::EmitContinuous(
         const float deltaTimeSeconds) {
     spawnDebt += emissionRate * deltaTimeSeconds;
     while (spawnDebt >= 1.0F) {
+        if (!SpawnOneWithBasis(origin, worldEmissionDir, 1.0F)) {
+            // Keep one pending spawn so emission resumes as soon as a slot frees.
+            spawnDebt = 1.0F;
+            break;
+        }
         spawnDebt -= 1.0F;
-        SpawnOne(origin, worldEmissionDir);
     }
 }
 
@@ -212,7 +217,10 @@ void ParticleEmitterComponent::EmitRing(
         } else {
             basis = basis.Normalized();
         }
-        SpawnOneWithBasis(ringOrigin, basis, 0.22F);
+        if (!SpawnOneWithBasis(ringOrigin, basis, 0.22F)) {
+            spawnDebt = 1.0F;
+            break;
+        }
     }
 }
 
